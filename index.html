@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Precios Finales</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Calculadora de Precios Finales</h1>
+            <p>Calcula el precio final de tu producto considerando costos, margen e impuestos</p>
+        </header>
+
+        <main>
+            <div class="form-section">
+                <h2>📊 Datos del Producto</h2>
+                <form id="productForm">
+                    <div class="input-group">
+                        <label for="costoMateriaPrima">Costo de materia prima ($)</label>
+                        <input type="number" id="costoMateriaPrima" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="margenGanancia">Margen de ganancia deseado (%)</label>
+                        <input type="number" id="margenGanancia" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="porcentajeImpuestos">Porcentaje de impuestos (%)</label>
+                        <input type="number" id="porcentajeImpuestos" step="0.01" min="0" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Calcular Precio Final</button>
+                </form>
+            </div>
+
+            <div id="resultados" class="resultados-section" style="display: none;">
+                <h2>📈 Resultados del Cálculo</h2>
+                <div class="resultados-grid">
+                    <div class="resultado-item">
+                        <span class="label">Costo de materia prima:</span>
+                        <span class="valor" id="costoResultado">$0.00</span>
+                    </div>
+                    <div class="resultado-item">
+                        <span class="label">Margen de ganancia:</span>
+                        <span class="valor" id="margenResultado">0%</span>
+                    </div>
+                    <div class="resultado-item">
+                        <span class="label">Precio sin impuestos:</span>
+                        <span class="valor" id="precioSinImpuestos">$0.00</span>
+                    </div>
+                    <div class="resultado-item">
+                        <span class="label">Impuestos:</span>
+                        <span class="valor" id="impuestos">$0.00</span>
+                    </div>
+                    <div class="resultado-item destacado">
+                        <span class="label">PRECIO FINAL:</span>
+                        <span class="valor" id="precioFinal">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ventasSection" class="ventas-section" style="display: none;">
+                <h2>🎯 Cálculo de Ganancias Esperadas</h2>
+                <form id="ventasForm">
+                    <div class="input-group">
+                        <label for="cantidadVentas">¿Cuántas ventas del producto esperas realizar?</label>
+                        <input type="number" id="cantidadVentas" min="0" required>
+                    </div>
+                    <button type="submit" class="btn-secondary">Calcular Ganancias</button>
+                </form>
+            </div>
+
+            <div id="gananciasResultados" class="ganancias-section" style="display: none;">
+                <h2>💵 Ganancias Esperadas</h2>
+                <div class="resultados-grid">
+                    <div class="resultado-item">
+                        <span class="label">Ganancia por unidad:</span>
+                        <span class="valor" id="gananciaPorUnidad">$0.00</span>
+                    </div>
+                    <div class="resultado-item">
+                        <span class="label">Cantidad de ventas:</span>
+                        <span class="valor" id="cantidadVentasResultado">0</span>
+                    </div>
+                    <div class="resultado-item destacado">
+                        <span class="label">GANANCIA TOTAL ESPERADA:</span>
+                        <span class="valor" id="gananciaTotal">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resumenFinal" class="resumen-section" style="display: none;">
+                <h2>📋 Resumen Final</h2>
+                <div class="resumen-grid">
+                    <div class="resumen-item">
+                        <span class="label">Precio de venta por unidad:</span>
+                        <span class="valor" id="resumenPrecioVenta">$0.00</span>
+                    </div>
+                    <div class="resumen-item">
+                        <span class="label">Costo por unidad:</span>
+                        <span class="valor" id="resumenCosto">$0.00</span>
+                    </div>
+                    <div class="resumen-item">
+                        <span class="label">Ganancia por unidad:</span>
+                        <span class="valor" id="resumenGananciaUnidad">$0.00</span>
+                    </div>
+                    <div class="resumen-item">
+                        <span class="label">Ventas esperadas:</span>
+                        <span class="valor" id="resumenVentas">0</span>
+                    </div>
+                    <div class="resumen-item destacado">
+                        <span class="label">GANANCIA TOTAL:</span>
+                        <span class="valor" id="resumenGananciaTotal">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="nuevoCalculo" class="btn-outline" style="display: none;">Nuevo Cálculo</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
